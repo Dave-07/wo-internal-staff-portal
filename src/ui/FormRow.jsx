@@ -21,7 +21,8 @@ const StyledFormRow = styled.div`
     border-bottom: 1px solid var(--color-grey-100);
   }
 
-  &:has(button) {
+  /* Only matches the row where buttons are direct children (Cancel / Submit) */
+  &:has(> button) {
     display: flex;
     justify-content: flex-end;
     gap: 1.2rem;
@@ -37,10 +38,12 @@ const Error = styled.span`
   color: var(--color-red-700);
 `;
 
-export default function FormRow({ label, error, children }) {
+export default function FormRow({ label, error, children, htmlFor }) {
+  const id =
+    htmlFor ?? (!Array.isArray(children) ? children?.props?.id : undefined);
   return (
     <StyledFormRow>
-      {label && <Label htmlFor={children.props.id}>{label}</Label>}
+      {label && <Label htmlFor={id}>{label}</Label>}
       {children}
       {error && <Error>{error}</Error>}
     </StyledFormRow>

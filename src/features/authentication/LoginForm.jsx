@@ -6,7 +6,6 @@ import styled from "styled-components";
 import { useRef } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import SpinnerMini from "../../ui/SpinnerMini";
-import logout from "./useLogout";
 import useSession from "./useSession";
 import useLogin from "./useLogin";
 import FormRow from "../../ui/FormRow";
@@ -74,23 +73,15 @@ const ButtonSecondary = styled(Button)`
   }
 `;
 
-const Message = styled.p`
-  font-size: 1.4rem;
-  text-align: center;
-  color: var(--color-brand-600, #4f46e5);
-  font-weight: 500;
-`;
-
 function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
   const [captchaToken, setCaptchaToken] = useState(null);
   const captchaRef = useRef(null);
 
   const { session } = useSession();
-  const { login, isLoggingIn, error } = useLogin();
-  const { logout } = useLogout();
+  const { login, isLoggingIn } = useLogin();
+  const { logout, isLoggingOut } = useLogout();
 
   function handleLogin(e) {
     e.preventDefault();
@@ -107,13 +98,6 @@ function LoginForm() {
     );
   }
 
-  function handleLogout() {
-    logout(undefined, {
-      onSuccess: () => setMessage("Successfully logged out!"),
-      onError: (err) => setMessage(`Logout failed: ${err.message}`),
-    });
-  }
-
   return (
     <LoginLayout>
       <Card>
@@ -122,7 +106,11 @@ function LoginForm() {
             <StatusText>
               <strong>Logged in</strong>
             </StatusText>
-            <ButtonSecondary type="button" onClick={handleLogout}>
+            <ButtonSecondary
+              type="button"
+              onClick={() => logout()}
+              disabled={isLoggingOut}
+            >
               Log out
             </ButtonSecondary>
           </LoggedInView>
@@ -166,10 +154,6 @@ function LoginForm() {
               </Button>
             </FormRow>
           </Form>
-        )}
-
-        {(error || message) && (
-          <Message>{error ? `Login failed: ${error}` : message}</Message>
         )}
       </Card>
     </LoginLayout>

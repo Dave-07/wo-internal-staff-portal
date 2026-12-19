@@ -8,14 +8,12 @@ export default function useLogin() {
   const queryClient = useQueryClient();
 
   const { mutate: login, isPending: isLoggingIn } = useMutation({
-    mutationFn: ({ email, password, captchaToken }) =>
-      loginApi({ email, password, captchaToken }),
+    mutationFn: loginApi,
     onSuccess: (data) => {
       queryClient.setQueryData(["user"], data.user);
       navigate("/dashboard", { replace: true });
     },
     onError: (err) => {
-      console.log("ERROR", err);
       toast.error(`Login failed: ${err.message}`);
     },
   });
