@@ -119,7 +119,7 @@ function SignupForm() {
             {...register("password", {
               required: "This field is required",
               validate: {
-                notCommon: (value) => value !== "12345678" || "Too common",
+                notCommon: (value) => value !== "012345678910" || "Too common",
               },
               minLength: {
                 value: 12,
@@ -168,7 +168,12 @@ function SignupForm() {
       </FormRow>
 
       <FormRow>
-        <Button variation="secondary" type="reset" disabled={isSigningUp}>
+        <Button
+          variation="secondary"
+          type="reset"
+          disabled={isSigningUp}
+          onClick={reset}
+        >
           Cancel
         </Button>
         <Button disabled={!captchaToken || isSigningUp}>

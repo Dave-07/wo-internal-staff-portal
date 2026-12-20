@@ -1,4 +1,4 @@
-import supabase from "./supabase";
+import supabase, { supabaseUrl } from "./supabase";
 
 export async function signup({ fullName, email, password, captchaToken }) {
   const { data, error } = await supabase.auth.signUp({
@@ -57,4 +57,47 @@ export function onAuthChange(callback) {
   } = supabase.auth.onAuthStateChange((_event, session) => callback(session));
 
   return () => subscription.unsubscribe();
+}
+
+export async function updateCurrentUser({
+  password,
+  currentPassword,
+  fullName,
+  avatar,
+}) {
+  let updateData;
+  if (password) updateData = { password, current_password: currentPassword };
+  if (fullName) updateData = { data: { fullName } };
+
+  const { data, error: initialUpdateUserError } =
+    await supabase.auth.updateUser(updateData);
+
+  if (initialUpdateUserError)
+    throw new Error(
+      `${initialUpdateUserError.message} ${initialUpdateUserError.code}`,
+    );
+
+  if (!avatar) return data;
+
+  const fileName = `avatar-${data.user.id}-${Math.random()}`;
+
+  const { error: storageError } = await supabase.storage
+    .from("avatars")
+    .upload(fileName, avatar);
+
+  if (storageError) throw new Error(storageError.message);
+
+  const { data: updatedUser, error: followingUpdateUserError } =
+    await supabase.auth.updateUser({
+      data: {
+        avatar: `${supabaseUrl}/storage/v1/object/public/avatars/${fileName}`,
+      },
+    });
+
+  if (followingUpdateUserError)
+    throw new Error(
+      `${followingUpdateUserError.message} ${followingUpdateUserError.code}`,
+    );
+
+  return updatedUser;
 }
