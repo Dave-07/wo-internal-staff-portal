@@ -8,6 +8,7 @@ export default function useSignup() {
     onSuccess: () =>
       toast.success(
         "Account successfully created! Please verify the new account from the user's email address.",
+        { duration: 8000 },
       ),
     onError: (err) => toast.error(`Sign up failed: ${err.message}`),
   });

@@ -42,7 +42,7 @@ const InputPasswordWrapper = styled.div`
   }
 `;
 
-function SignupForm() {
+function SignupForm({ callBackOnSubmit, children }) {
   const {
     register,
     formState,
@@ -60,13 +60,17 @@ function SignupForm() {
   const captchaRef = useRef(null);
   const { signup, isSigningUp } = useSignup();
   const { errors } = formState;
+
   usePasswordConfirmSync({ watch, getValues, trigger });
 
   function onSubmiSignupForm(data) {
     signup(
       { ...data, captchaToken },
       {
-        onSuccess: () => reset(),
+        onSuccess: () => {
+          reset();
+          callBackOnSubmit?.();
+        },
         onSettled: () => {
           captchaRef.current?.resetCaptcha();
           setCaptchaToken(null);
@@ -178,7 +182,7 @@ function SignupForm() {
         </Button>
         <Button disabled={!captchaToken || isSigningUp}>
           {" "}
-          {isSigningUp ? <SpinnerMini /> : "Create new user"}
+          {isSigningUp ? <SpinnerMini /> : (children ?? "Create new user")}
         </Button>
       </FormRow>
     </Form>

@@ -69,7 +69,7 @@ function UpdateUserDataForm() {
           disabled={isUpdating}
           onClick={handleCancel}
         >
-          Cance l
+          Cancel
         </Button>
         <Button disabled={isUpdating}>Update account</Button>
       </FormRow>

@@ -11,6 +11,7 @@ import useLogin from "./useLogin";
 import FormRow from "../../ui/FormRow";
 import useLogout from "./useLogout";
 import { Link } from "react-router-dom";
+import { useUser } from "./useUser";
 
 const LoginLayout = styled.main`
   min-height: 100vh;
@@ -83,6 +84,7 @@ function LoginForm() {
   const { session } = useSession();
   const { login, isLoggingIn } = useLogin();
   const { logout, isLoggingOut } = useLogout();
+  const { isLoading, isAuthenticated } = useUser();
 
   function handleLogin(e) {
     e.preventDefault();
@@ -156,12 +158,15 @@ function LoginForm() {
             </FormRow>
           </Form>
         )}
-        <p>
-          No account?{" "}
-          <Button variation="secondary" size="small">
-            <Link to="/signup">Sign up</Link>
-          </Button>
-        </p>
+
+        {!isAuthenticated && (
+          <p>
+            No account?{" "}
+            <Button as={Link} to="/signup" variation="secondary" size="small">
+              Sign up
+            </Button>
+          </p>
+        )}
       </Card>
     </LoginLayout>
   );
