@@ -10,6 +10,7 @@ import useSession from "./useSession";
 import useLogin from "./useLogin";
 import FormRow from "../../ui/FormRow";
 import useLogout from "./useLogout";
+import { Link } from "react-router-dom";
 
 const LoginLayout = styled.main`
   min-height: 100vh;
@@ -155,6 +156,12 @@ function LoginForm() {
             </FormRow>
           </Form>
         )}
+        <p>
+          No account?{" "}
+          <Button variation="secondary" size="small">
+            <Link to="/signup">Sign up</Link>
+          </Button>
+        </p>
       </Card>
     </LoginLayout>
   );

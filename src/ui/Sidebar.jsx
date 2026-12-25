@@ -1,6 +1,9 @@
 import styled from "styled-components";
 import Logo from "./Logo";
 import MainNav from "./MainNav";
+import Uploader from "../data/Uploader";
+import { useUser } from "../features/authentication/useUser"; // same import as in ProtectedRoute
+import { OWNER_ID } from "../utils/constants";
 
 const StyledSidebar = styled.aside`
   background-color: var(--color-grey-0);
@@ -14,10 +17,13 @@ const StyledSidebar = styled.aside`
 `;
 
 export default function Sidebar() {
+  const { user } = useUser();
+  const isOwner = user?.id === OWNER_ID;
   return (
     <StyledSidebar>
       <Logo />
       <MainNav />
+      {isOwner && <Uploader />}
     </StyledSidebar>
   );
 }

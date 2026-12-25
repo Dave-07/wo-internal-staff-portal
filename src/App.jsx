@@ -18,6 +18,8 @@ import Checkin from "./pages/CheckIn";
 import LoginForm from "./features/authentication/LoginForm";
 import ProtectedRoute from "./ui/ProtectedRoute";
 import { DarkModeProvider } from "./context/DarkModeContext";
+import Signup from "./pages/Signup";
+import PublicOnlyRoute from "./ui/PublicOnlyRoute";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -54,7 +56,22 @@ export default function App() {
               <Route path="account" element={<Account />} />
             </Route>
 
-            <Route path="login" element={<LoginForm />} />
+            <Route
+              path="login"
+              element={
+                <PublicOnlyRoute>
+                  <LoginForm />
+                </PublicOnlyRoute>
+              }
+            />
+            <Route
+              path="signup"
+              element={
+                <PublicOnlyRoute>
+                  <Signup />
+                </PublicOnlyRoute>
+              }
+            />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </HashRouter>
